@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - Portal do Aluno</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-dashboard {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .dashboard-header {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            width: 100%;
+            gap: 2rem;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            font-weight: 600;
+            color: #a0aec0;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #3182ce;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2b6cb0;
+        }
+
+        .btn-delete {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c53030;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: #1a202c;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .textarea-aulas {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-top: 0.5rem;
+        }
+
+        /* Loading state */
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Normalização de botões específicos para a tela do admin */
+        .btn-admin-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-admin-primary {
+            background: var(--color-primary);
+            color: #020617;
+            border: none;
+        }
+
+        .btn-admin-primary:hover {
+            background: var(--color-primary-hover);
+            box-shadow: 0 0 15px var(--color-primary-glow);
+        }
+
+        .btn-admin-logout {
+            background: transparent;
+            border: 1px solid var(--color-error);
+            color: var(--color-error);
+        }
+
+        .btn-admin-logout:hover {
+            background: var(--color-error);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app-container">
+        <!-- Tela de Carregamento/Verificação -->
+        <section id="tela-carregando" class="screen-section loading-screen">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem;">Verificando credenciais de administrador...</p>
+        </section>
+
+        <!-- Painel de Administração -->
+        <section id="tela-admin" class="screen-section hidden">
+            <div class="dashboard-card admin-dashboard">
+                <div class="dashboard-header">
+                    <header class="header-actions">
+                        <h2>Gerenciamento de Alunos</h2>
+                        <div class="action-group">
+                            <button id="btn-add-student" class="btn-admin-action btn-admin-primary">
+                                + Novo Aluno
+                            </button>
+                            <button id="btn-logout" class="btn-admin-action btn-admin-logout">
+                                Sair
+                            </button>
+                        </div>
+                    </header>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Matrícula</th>
+                                <th>Aulas</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Gerado dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Adicionar/Editar Aluno -->
+    <div id="modal-student" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Adicionar Aluno</h2>
+                <button class="btn-close" id="btn-close-modal">&times;</button>
+            </div>
+            <form id="form-student">
+                <input type="hidden" id="student-id">
+
+                <div class="input-group">
+                    <label for="student-name">Nome Completo</label>
+                    <input type="text" id="student-name" required placeholder="Ex: João Silva">
+                </div>
+
+                <div class="input-group">
+                    <label for="student-email">E-mail do Aluno</label>
+                    <input type="email" id="student-email" required placeholder="joao@exemplo.com">
+                </div>
+
+                <div class="input-group" id="password-group">
+                    <label for="student-password">Senha (Apenas para novos alunos)</label>
+                    <input type="password" id="student-password" placeholder="Mínimo 6 caracteres">
+                </div>
+
+                <div class="input-group">
+                    <label for="student-matricula">Matrícula</label>
+                    <input type="text" id="student-matricula" required placeholder="Ex: 2026001">
+                </div>
+
+                <div class="input-group">
+                    <label for="student-aulas">Aulas (Uma por linha)</label>
+                    <textarea id="student-aulas" class="textarea-aulas"
+                        placeholder="Ex:&#10;Musculação - Segunda 19h&#10;Pilates - Quarta 18h"></textarea>
+                </div>
+
+                <div id="modal-error" class="error-message hidden"></div>
+
+                <button type="submit" class="btn-primary" id="btn-save-student">
+                    Salvar Aluno
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

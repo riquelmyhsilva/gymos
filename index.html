@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymOS - Sistema de Gestão de Academia</title>
+    <!-- Google Fonts: Sora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Base Stylesheets -->
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    
+    <!-- Module Stylesheets -->
+    <link rel="stylesheet" href="styles/modules/dashboard.css">
+    <link rel="stylesheet" href="styles/modules/members.css">
+    <link rel="stylesheet" href="styles/modules/plans.css">
+    <link rel="stylesheet" href="styles/modules/checkin.css">
+    <link rel="stylesheet" href="styles/modules/financeiro.css">
+    <link rel="stylesheet" href="styles/modules/relatorios.css">
+</head>
+<body>
+    <div id="app">
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background-color: #0f0f10; color: #e8e8ec; font-family: 'Sora', sans-serif;">
+            <div class="spinner" style="width: 40px; height: 40px; border-width: 4px;"></div>
+            <p style="margin-top: 16px; font-weight: 500; font-size: 14px;">Carregando GymOS...</p>
+        </div>
+    </div>
+
+    <!-- App Entry Module -->
+    <script type="module" src="js/core/App.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* CheckIn Module Styles */
+.kiosk-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+    gap: 24px;
+}
+.kiosk-search-input {
+    width: 100%;
+    font-size: 20px;
+    padding: 16px;
+}

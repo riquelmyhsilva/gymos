@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Aluno - Cronograma de Aulas</title>
+    <meta name="description"
+        content="Acesse sua área restrita para visualizar suas aulas personalizadas e cronograma de treinos.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app-container">
+        <!-- Tela de Login (Visível por padrão) -->
+        <section id="tela-login" class="screen-section">
+            <div class="login-card">
+                <header class="card-header">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                            <line x1="6" y1="1" x2="6" y2="4"></line>
+                            <line x1="10" y1="1" x2="10" y2="4"></line>
+                            <line x1="14" y1="1" x2="14" y2="4"></line>
+                        </svg>
+                    </div>
+                    <h1>Portal do Aluno</h1>
+                    <p class="subtitle">Insira seu e-mail e senha para visualizar suas aulas</p>
+                </header>
+
+                <form id="form-login" novalidate>
+                    <div class="input-group">
+                        <label for="login-email">Endereço de E-mail</label>
+                        <input type="email" id="login-email" required placeholder="seuemail@exemplo.com"
+                            autocomplete="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="login-password">Senha de Acesso</label>
+                        <input type="password" id="login-password" required placeholder="Sua senha"
+                            autocomplete="current-password">
+                    </div>
+
+                    <!-- Exibição de erro abaixo do formulário -->
+                    <div id="login-error" class="error-message hidden" aria-live="assertive"></div>
+
+                    <button type="submit" id="btn-entrar" class="btn-primary">
+                        <span id="btn-text">Entrar</span>
+                        <div class="spinner hidden" id="login-spinner" aria-label="Carregando"></div>
+                    </button>
+                </form>
+                <div class="divider">ou</div>
+                <button type="button" id="btn-google" class="btn-google">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114A5.69 5.69 0 0 1 8.24 12.8a5.69 5.69 0 0 1 5.75-5.714c1.556 0 2.977.585 4.07 1.543l3.056-3.057A9.873 9.873 0 0 0 13.99 2.4c-5.5 0-10 4.5-10 10s4.5 10 10 10c5.786 0 9.814-4.071 9.814-9.8 0-.614-.057-1.2-.171-1.714H12.24Z"/>
+                    </svg>
+                    <span>Entrar com o Google</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Tela de Aulas (Escondida por padrão) -->
+        <section id="tela-aulas" class="screen-section hidden">
+            <div class="dashboard-card">
+                <header class="dashboard-header">
+                    <div class="student-profile">
+                        <div class="profile-avatar" id="aluno-avatar-initials">--</div>
+                        <div class="profile-details">
+                            <h1 id="aluno-nome">Carregando dados...</h1>
+                            <span class="matricula-badge">
+                                Matrícula: <strong id="aluno-matricula">------</strong>
+                            </span>
+                        </div>
+                    </div>
+                    <button id="btn-logout" class="btn-logout" aria-label="Fazer logout da conta">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-logout"
+                            aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span>Sair</span>
+                    </button>
+                </header>
+
+                <div class="dashboard-body">
+                    <div class="aulas-title-row">
+                        <h2>Minhas Aulas Personalizadas</h2>
+                        <span class="aulas-count-badge" id="aulas-count">0 aulas</span>
+                    </div>
+
+                    <!-- Estado de carregamento -->
+                    <div id="aulas-loading" class="state-message">
+                        <div class="spinner"></div>
+                        <p>Buscando cronograma...</p>
+                    </div>
+
+                    <!-- Estado vazio -->
+                    <div id="aulas-empty" class="state-message hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        <p>Nenhuma aula personalizada cadastrada no momento.</p>
+                    </div>
+
+                    <!-- Lista de Aulas -->
+                    <ul id="lista-aulas" class="aulas-list">
+                        <!-- Gerado via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

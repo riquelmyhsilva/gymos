@@ -1,0 +1,19 @@
+/* Relatorios Module Styles */
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    .main-header, .sidebar {
+        display: none !important;
+    }
+    .page-content {
+        padding: 0;
+    }
+}
